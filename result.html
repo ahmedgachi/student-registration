@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Profile</title>
+<link href="style.css" rel="stylesheet" />
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background: #ffffff;
+   color: #2d3436;
+  width:350px;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+ box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+}
+
+.card img{
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid #00c896;
+  margin-bottom:15px;
+}
+
+.card h2{
+  margin:5px 0;
+}
+
+.info{
+  text-align:left;
+  margin-top:15px;
+}
+
+.info p{
+  margin:6px 0;
+  font-size:14px;
+}
+
+button{
+  margin-top:15px;
+  padding:8px 15px;
+  border:none;
+  border-radius:6px;
+  background:#00c896;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#00a67e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img id="displayPhoto" />
+  <h2 id="fullName"></h2>
+  <p id="username"></p>
+
+  <div class="info">
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Phone:</strong> <span id="phone"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="dob"></span></p>
+    <p><strong>Gender:</strong> <span id="gender"></span></p>
+    <p><strong>Branch:</strong> <span id="branches"></span></p>
+    <p><strong>Address:</strong> <span id="address"></span></p>
+  </div>
+
+  <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+document.getElementById("displayPhoto").src = localStorage.getItem("photo");
+
+document.getElementById("fullName").textContent =
+  localStorage.getItem("firstName") + " " +
+  localStorage.getItem("lastName");
+
+document.getElementById("username").textContent =
+  "@" + localStorage.getItem("username");
+
+document.getElementById("email").textContent =
+  localStorage.getItem("email");
+
+document.getElementById("phone").textContent =
+  localStorage.getItem("phone");
+
+document.getElementById("dob").textContent =
+  localStorage.getItem("dob");
+
+document.getElementById("gender").textContent =
+  localStorage.getItem("gender");
+
+document.getElementById("branches").textContent =
+  localStorage.getItem("branches");
+
+document.getElementById("address").textContent =
+  localStorage.getItem("address");
+
+function goBack(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
